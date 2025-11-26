@@ -38,9 +38,12 @@ The program will ask for the necessary information, and once all fields are comp
 
 # ✒️ Authors
 Felipe Lira dos Santos (Author)
-                        (Collaborator)
+Daniel Hideki Sakihama Brito  https://github.com/hideki-LePrince (Collaborator)
+Lucas dos Santos Rodrigues https://github.com/Lucas090224 (Collaborator)
+Murilo Noleto Barnabé https://github.com/MuriloNoleto (Collaborator)
+ 
 
-
+-------------------------------------------------------------------------------------------------------------------------
 
 
 # 👉 Versão em Português 🇧🇷
@@ -85,5 +88,7 @@ O programa solicitará as informações necessárias e, após preencher todos os
 
 # ✒️ Autores
 
-Felipe Lira dos Santos (Autor)
-                       (Colaborador)
+Felipe Lira dos Santos (Author)
+Daniel Hideki Sakihama Brito  https://github.com/hideki-LePrince (Collaborator)
+Lucas dos Santos Rodrigues https://github.com/Lucas090224 (Collaborator)
+Murilo Noleto Barnabé https://github.com/MuriloNoleto (Collaborator)
