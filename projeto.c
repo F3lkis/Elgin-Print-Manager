@@ -6,7 +6,7 @@
 /* ======================= Config DLL ======================= */
 static HMODULE g_hDll = NULL;
 
-/* ConvenÁ„o de chamada (Windows): __stdcall */
+/* Conven√ß√£o de chamada (Windows): __stdcall */
 #ifndef CALLCONV
 #  define CALLCONV WINAPI
 #endif
@@ -41,19 +41,21 @@ static ImprimeXMLSAT_t                ImprimeXMLSAT                = NULL;
 static ImprimeXMLCancelamentoSAT_t    ImprimeXMLCancelamentoSAT    = NULL;
 static InicializaImpressora_t         InicializaImpressora         = NULL;
 
-/* ======================= ConfiguraÁ„o ======================= */
+/* ======================= Configura√ß√£o ======================= */
 
     int tipo;
     char modelo[11];
     char conexao[10];
-    int parametro;
+    int parametro = 0;
+    int status_conexao;
+    
 
 /* ======================= Utilidades ======================= */
 #define LOAD_FN(h, name)                                                         \
     do {                                                                         \
         name = (name##_t)GetProcAddress((HMODULE)(h), #name);                    \
         if (!(name)) {                                                           \
-            fprintf(stderr, "Falha ao resolver sÌmbolo %s (erro=%lu)\n",         \
+            fprintf(stderr, "Falha ao resolver s√≠mbolo %s (erro=%lu)\n",         \
                     #name, GetLastError());                                      \
             return 0;                                                            \
         }                                                                        \
@@ -64,7 +66,7 @@ static void flush_entrada(void) {
     while ((c = getchar()) != '\n' && c != EOF) { }
 }
 
-/* ======================= FunÁıes para manipular a DLL ======================= */
+/* ======================= Fun√ß√µes para manipular a DLL ======================= */
 static int carregarFuncoes(void)
 {
     g_hDll = LoadLibraryA("E1_Impressora01.dll");
@@ -98,13 +100,13 @@ static void liberarBiblioteca(void)
     }
 }
 
-/* ======================= FunÁıes a serem implementadas pelos alunos ======================= */
+/* ======================= Fun√ß√µes a serem implementadas pelos alunos ======================= */
 
 static void exibirMenu(void)
 {
-    // TODO: implementar exibiÁ„o do menu principal com as opÁıes de impress„o *****************
+    // TODO: implementar exibi√ß√£o do menu principal com as op√ß√µes de impress√£o ***
     
-    // ImplementaÁ„o do Menu de OpÁıes para o usu·rio
+    // Implementa√ß√£o do Menu de Op√ß√µes para o usu√°rio
     printf(" === MENU === \n 1 - Configurar Conexao\n 2 - Abrir Conexao \n 3 - Impressao Texto \n 4 - Impressao QRCode \n 5 - Impressao Cod Barras \n 6 - Impressao XML SAT \n 7 - Impressao XML Canc SAT \n 8 - Abrir Gaveta Elgin \n 9 - Abrir Gaveta \n 10 - Sinal Sonoro \n 0 - Fechar Conexao e Sair \n\n Escolha uma opcao: ");
     
 }
@@ -113,9 +115,9 @@ static void exibirMenu(void)
 
 static void configurarConexao(int *tipo, char *modelo, char *conexao, int *parametro)
 {
-    // TODO: pedir ao usu·rio tipo, modelo, conex„o e par‚metro 
+    // TODO: pedir ao usu√°rio tipo, modelo, conex√£o e par√¢metro 
 
-    // Pedindo as informaÁıes ao usu·rio **Solicitando informaÁıes para o usu·rio: Desenvolvido para cumprir os requisitos do exercÌcio**
+    // Pedindo as informa√ß√µes ao usu√°rio Solicitando informa√ß√µes para o usu√°rio: Desenvolvido para cumprir os requisitos do exerc√≠cio
     printf("\nDigite as seguintes informacoes (tipo, modelo, conexao e parametro) de sua impressora:\n ");
     
     printf("\nTipo: \n 1 - USB \n 2 - RS232 \n 3 - TCP/IP \n 4 - Bluetooth \n 5 - Android \n Informe o tipo da sua impressora:");
@@ -127,25 +129,26 @@ static void configurarConexao(int *tipo, char *modelo, char *conexao, int *param
     printf("\nDigite o tipo de conexao: \n USB \n RS232 \n TCP/IP \n Bluetooth \n Infome o tipo de conexao da sua impressora: ");
     scanf(" %10s", conexao);
     
-    printf("\nDigite o parametro (1 a 5): ");
+    printf("\nDigite o parametro (0 a 5): ");
     scanf(" %i", parametro);
     
     
-    // VerificaÁ„o do tipo da impressora: 
+    // Verifica√ß√£o do tipo da impressora: 
     if(*tipo == 5){
     	strcpy(modelo, "");
     	strcpy(conexao, "");
     	*parametro = 0;
 	}
     
-    // VerificaÁ„o do Tipo de conex„o para alteraÁ„o dos valores do par‚metro
+    // Verifica√ß√£o do Tipo de conex√£o para altera√ß√£o dos valores do par√¢metro
     if(strcmp(conexao, "USB") == 0  || strcmp(conexao, "Bluetooth") == 0){
     	*parametro = 0;
 	}
-	// Definindo valor fixo para as vari·veis **Utilizado para facilitar a ApresentaÁ„o** (Pode ser substituido por uma sistema de validaÁ„o de informaÁıes digitadas pelo usu·rio)
+	
+	// Definindo valor para as vari√°veis *SOMENTE PARA APRESENTA√á√ÉO*
 	*tipo = 1;
-	modelo = "i9";
-	conexao = "USB";
+	strcpy(modelo, "i9");
+    strcpy(conexao, "USB"); 
 	*parametro = 0;
 } 
 
@@ -154,18 +157,42 @@ static void abrirConexao(void)
 {
     // TODO: chamar AbreConexaoImpressora e validar retorno 
     
-    // Chamando funÁ„o AbreConexaoImpressora(tipo, modelo, conexao, parametro) / Alocando valor de retorno da funÁ„o na vari·vel retorno_conexao;
+    // Chamando fun√ß√£o AbreConexaoImpressora(tipo, modelo, conexao, parametro) / Alocando valor de retorno da fun√ß√£o na vari√°vel retorno_conexao;
     int retorno_conexao = AbreConexaoImpressora(tipo, modelo, conexao, parametro);
-    //Estrutura de verificaÁ„o do retorno da funÁ„o executada;
+    //Estrutura de verifica√ß√£o do retorno da fun√ß√£o executada;
     if(retorno_conexao == 0){
-        // Retorno da verificaÁ„o;
+        // Retorno da verifica√ß√£o;
     	printf("Conexao realizada com sucesso !!!\n");
+    	status_conexao = 1;
 	}else if(retorno_conexao == -5){
-        // Retorno da verificaÁ„o cÛdigo de Erro: -5 hardware informado È divergente do hardware em utilizaÁ„o;  
-		printf("Hardware diferente do esperado a conex„o foi negada\n");
+        // Retorno da verifica√ß√£o c√≥digo de Erro: -5 hardware informado √© divergente do hardware em utiliza√ß√£o;  
+		printf("Hardware diferente do esperado a conex√£o foi negada\n");
+		status_conexao = 0;
 	}else{
-        // Retorno da verificaÁ„o;  
+        // Retorno da verifica√ß√£o;  
 		printf("Erro desconhecido, entre em contato com o suporte =/ \n");
+		status_conexao = 0;
+	}
+}
+
+static void statusConexao(void)
+{
+    // TODO: chamar AbreConexaoImpressora e validar retorno 
+    
+    // Chamando fun√ß√£o AbreConexaoImpressora(tipo, modelo, conexao, parametro) / Alocando valor de retorno da fun√ß√£o na vari√°vel retorno_conexao;
+    int retorno_conexao = AbreConexaoImpressora(tipo, modelo, conexao, parametro);
+    //Estrutura de verifica√ß√£o do retorno da fun√ß√£o executada;
+    if(retorno_conexao == 0){
+        // Retorno da verifica√ß√£o;
+    	status_conexao = 1;
+	}else if(retorno_conexao == -5){
+        // Retorno da verifica√ß√£o c√≥digo de Erro: -5 hardware informado √© divergente do hardware em utiliza√ß√£o;  
+		printf("Impressora desconectada =( )\n");
+		status_conexao = 0;
+	}else{
+        // Retorno da verifica√ß√£o;  
+		printf("Impressora desconectada =( \n");
+		status_conexao = 0;
 	}
 }
 
@@ -173,64 +200,65 @@ static void fecharConexao(void)
 {
     // TODO: chamar FechaConexaoImpressora e tratar retorno
     
-    // Chamando funÁ„o FechaConexaoImpressora() /  Alocando o valor de retono da funÁ„o na variavel retorno_fecha_conexao;
+    // Chamando fun√ß√£o FechaConexaoImpressora() /  Alocando o valor de retono da fun√ß√£o na variavel retorno_fecha_conexao;
     int retorno_fecha_conexao = FechaConexaoImpressora();
     
-    // Estrutura de verificaÁ„o do retorno da funÁ„o executada;
+    // Estrutura de verifica√ß√£o do retorno da fun√ß√£o executada;
     if(retorno_fecha_conexao == 0){
-        // Retorno da verificaÁ„o;
+        // Retorno da verifica√ß√£o;
     	printf("A conexao com a impressora foi fechada! \n");
 	}else{
-        // Retorno da verificaÁ„o;          
+        // Retorno da verifica√ß√£o;          
 		printf("Ocorreu um Erro =/ \n");
 	}
 }
 
 static void imprimirTexto(void)
 {
-	// TODO: solicitar texto do usu·rio e chamar ImpressaoTexto 
+	// TODO: solicitar texto do usu√°rio e chamar ImpressaoTexto 
 	
-	//CriaÁ„o da vari·vel para armazenamento de texto
+	//Cria√ß√£o da vari√°vel para armazenamento de texto
 	char Texto[256];
     
-    // Solicitando ao usu·rio o texto para ser impresso;
+    // Solicitando ao usu√°rio o texto para ser impresso;
     printf("Digite o texto que deseja imprimir: ");
     // getchar() comando que remove o ultimo \n do buffer para o funcionamento do fgets();
     getchar();
-    // fgets(Buffer(array de armazenamento),tamanho m·ximo da string, metodo de leitura. STDIN: realiza a leitura diretamente do teclado);
+    // fgets(Buffer(array de armazenamento),tamanho m√°ximo da string, metodo de leitura. STDIN: realiza a leitura diretamente do teclado);
     fgets( Texto, sizeof(Texto), stdin);
 	
-	//RemoÁ„o do \0 da string;
+	//Remo√ß√£o do \0 da string;
 	Texto[strlen(Texto) - 1] = '\0';
 	
-    // Chamando a funÁ„o ImpressaoTexto(Texto,0,0,0); /  Par‚metro Texto guarda o valor digitado pelo Usu·rio;
+    // Chamando a fun√ß√£o ImpressaoTexto(Texto,0,0,0); /  Par√¢metro Texto guarda o valor digitado pelo Usu√°rio;
 	ImpressaoTexto(Texto,0,0,0);
 	
-    // Inclus„o das funÁıes AvancaPapel(5) e Corte(1) para criaÁ„o de margem inferior na impress„o;
+    // Inclus√£o das fun√ß√µes AvancaPapel(5) e Corte(1) para cria√ß√£o de margem inferior na impress√£o;
     AvancaPapel(5);
     Corte(1);
+    
 }
 
 static void imprimirQRCode(void)
 {
-    // TODO: solicitar conte˙do do QRCode e chamar ImpressaoQRCode(texto, 6, 4)
+    // TODO: solicitar conte√∫do do QRCode e chamar ImpressaoQRCode(texto, 6, 4)
     
-    //CriaÁ„o de vari·vel para armazenamento de texto
+    //Cria√ß√£o de vari√°vel para armazenamento de texto
     char Texto[256];
     
-    // Solicitando ao usu·rio o texto para ser impresso;
+    // Solicitando ao usu√°rio o texto para ser impresso;
     printf("Digite o texto que deseja imprimir: ");
     // getchar() comando que remove o ultimo \n do buffer para o funcionamento do fgets();
     getchar();
     fgets( Texto, sizeof(Texto), stdin);
     
-    //RemoÁ„o do \0 da string;
+    //Remo√ß√£o do \0 da string;
 	Texto[strlen(Texto) - 1] = '\0';
 	
-    //Chamando a funÁ„o ImpressaoQRCode(Texto, 6, 4)/ Par„metro Texto guarda o valor digitado pelo Usu·rio;
+    //Chamando a fun√ß√£o ImpressaoQRCode(Texto, 6, 4)/ Par√£metro Texto guarda o valor digitado pelo Usu√°rio;
     ImpressaoQRCode(Texto, 6, 4);
     
-    // Inclus„o das funÁıes AvancaPapel(5) e Corte(1) para criaÁ„o de margem inferior na impress„o;
+    // Inclus√£o das fun√ß√µes AvancaPapel(5) e Corte(1) para cria√ß√£o de margem inferior na impress√£o;
     AvancaPapel(5);
     Corte(1);
 }
@@ -239,10 +267,10 @@ static void imprimirCodigoBarras(void)
 {
     // TODO: usar ImpressaoCodigoBarras(8, "{A012345678912", 100, 2, 3)
     
-	// Chamada da funÁ„o ImpressaoCodigoBarras(8,"{A012345678912", 100, 2, 3);
+	// Chamada da fun√ß√£o ImpressaoCodigoBarras(8,"{A012345678912", 100, 2, 3);
     ImpressaoCodigoBarras(8,"{A012345678912", 100, 2, 3);
     
-    // Inclus„o das funÁıes AvancaPapel(5) e Corte(1) para criaÁ„o de margem inferior na impress„o;
+    // Inclus√£o das fun√ß√µes AvancaPapel(5) e Corte(1) para cria√ß√£o de margem inferior na impress√£o;
     AvancaPapel(5);
     Corte(1);
 }
@@ -267,27 +295,27 @@ static void imprimirXMLSAT(void)
     tamanho = ftell(file);
     rewind(file);
 
-    // Aloca memÛria para o conte˙do + caractere nulo
+    // Aloca mem√≥ria para o conte√∫do + caractere nulo
     conteudo = malloc(tamanho + 1);
     if (conteudo == NULL) {
-        printf("Erro ao alocar memÛria.\n");
+        printf("Erro ao alocar mem√≥ria.\n");
         fclose(file);
     }
 
-    // LÍ o arquivo inteiro para a string
+    // L√™ o arquivo inteiro para a string
     fread(conteudo, 1, tamanho, file);
-    conteudo[tamanho] = '\0'; // Garante terminaÁ„o da string
+    conteudo[tamanho] = '\0'; // Garante termina√ß√£o da string
 
     fclose(file);
 
-    // Envia o conte˙do para a funÁ„o ImprimeXMLSAT
-    // Impress„o est· guardada na vari·vel conteudo 
+    // Envia o conte√∫do para a fun√ß√£o ImprimeXMLSAT
+    // Impress√£o est√° guardada na vari√°vel conteudo 
     printf("%s\n", conteudo);
 	ImprimeXMLSAT(conteudo, 0);
-    // Libera a memÛria alocada
+    // Libera a mem√≥ria alocada
     free(conteudo);
     
-    // Inclus„o das funÁıes AvancaPapel(5) e Corte(1) para criaÁ„o de margem inferior na impress„o;
+    // Inclus√£o das fun√ß√µes AvancaPapel(5) e Corte(1) para cria√ß√£o de margem inferior na impress√£o;
     AvancaPapel(5);
     Corte(1);
     
@@ -324,27 +352,27 @@ static void imprimirXMLCancelamentoSAT(void)
     tamanho = ftell(file);
     rewind(file);
 
-    // Aloca memÛria para o conte˙do + caractere nulo
+    // Aloca mem√≥ria para o conte√∫do + caractere nulo
     conteudo = malloc(tamanho + 1);
     if (conteudo == NULL) {
-        printf("Erro ao alocar memÛria.\n");
+        printf("Erro ao alocar mem√≥ria.\n");
         fclose(file);
     }
 
-    // LÍ o arquivo inteiro para a string
+    // L√™ o arquivo inteiro para a string
     fread(conteudo, 1, tamanho, file);
-    conteudo[tamanho] = '\0'; // Garante terminaÁ„o da string
+    conteudo[tamanho] = '\0'; // Garante termina√ß√£o da string
 
     fclose(file);
 
-    // Envia o conte˙do para a funÁ„o ImprimeXMLSAT
-    // Impress„o est· guardada na vari·vel conteudo 
+    // Envia o conte√∫do para a fun√ß√£o ImprimeXMLSAT
+    // Impress√£o est√° guardada na vari√°vel conteudo 
     printf("%s\n", conteudo);
 	ImprimeXMLCancelamentoSAT(conteudo, assQRCode ,0);
-    // Libera a memÛria alocada
+    // Libera a mem√≥ria alocada
     free(conteudo);
     
-    // Inclus„o das funÁıes AvancaPapel(5) e Corte(1) para criaÁ„o de margem inferior na impress„o;
+    // Inclus√£o das fun√ß√µes AvancaPapel(5) e Corte(1) para cria√ß√£o de margem inferior na impress√£o;
     AvancaPapel(5);
     Corte(1);
 }
@@ -353,15 +381,15 @@ static void abrirGavetaElginOpc(void)
 {
     // TODO: chamar AbreGavetaElgin(1, 50, 50)
     
-    // Chamando funÁ„o AbreGavetaElgin(1, 50, 50); /  Alocando o valor de retono da funÁ„o na variavel retorno_funcao;
+    // Chamando fun√ß√£o AbreGavetaElgin(1, 50, 50); /  Alocando o valor de retono da fun√ß√£o na variavel retorno_funcao;
     int retorno_funcao = AbreGavetaElgin(1, 50, 50);
     
-    // Estrutura de verificaÁ„o do retorno da funÁ„o executada;
+    // Estrutura de verifica√ß√£o do retorno da fun√ß√£o executada;
     if(retorno_funcao == 0){
-        // Retorno da verificaÁ„o;
+        // Retorno da verifica√ß√£o;
     	printf("Gaveta Aberta !!! \n");
 	}else{
-        // Retorno da verificaÁ„o;
+        // Retorno da verifica√ß√£o;
 		printf("Ocorreu um Erro =/ \n");
 	}
 }
@@ -370,15 +398,15 @@ static void abrirGavetaOpc(void)
 {
     // TODO: chamar AbreGaveta(1, 5, 10)
     
-    // Chamando funÁ„o AbreGaveta(1, 5, 10); /  Alocando o valor de retono da funÁ„o na variavel retorno_funcao;
+    // Chamando fun√ß√£o AbreGaveta(1, 5, 10); /  Alocando o valor de retono da fun√ß√£o na variavel retorno_funcao;
     int retorno_funcao = AbreGaveta(1, 5, 10);
     
-    // Estrutura de verificaÁ„o do retorno da funÁ„o executada;
+    // Estrutura de verifica√ß√£o do retorno da fun√ß√£o executada;
     if(retorno_funcao == 0){
-        // Retorno da verificaÁ„o;
+        // Retorno da verifica√ß√£o;
     	printf("Gaveta Aberta !!! \n");
 	}else{
-        // Retorno da verificaÁ„o;  
+        // Retorno da verifica√ß√£o;  
 		printf("Ocorreu um Erro =/ \n");
 	}
 }
@@ -387,68 +415,197 @@ static void emitirSinalSonoro(void)
 {
     // TODO: chamar SinalSonoro(4, 50, 5)
     
-   // Chamando funÁ„o SinalSonoro(4, 50, 5);/  Alocando o valor de retono da funÁ„o na variavel retorno_funcao;
+   // Chamando fun√ß√£o SinalSonoro(4, 50, 5);/  Alocando o valor de retono da fun√ß√£o na variavel retorno_funcao;
     int retorno_funcao = SinalSonoro(4, 50, 5);
     
-    // Estrutura de verificaÁ„o do retorno da funÁ„o executada;
+    // Estrutura de verifica√ß√£o do retorno da fun√ß√£o executada;
     if(retorno_funcao == 0){
-        // Retorno da verificaÁ„o; 
+        // Retorno da verifica√ß√£o; 
     	printf("Fique atento ao sinal sonoro !!! \n");
 	}else{
-        // Retorno da verificaÁ„o;   
+        // Retorno da verifica√ß√£o;   
 		printf("Ocorreu um Erro =/ \n");
 	}
 }
 
-/* ======================= FunÁ„o principal ======================= */
+/* ======================= Fun√ß√£o principal ======================= */
 int main(void)
 {
     if (!carregarFuncoes()) {
         return 1;
     }
     
-    // Variavel para armazenamento da opÁ„o escolhida pelo usu·rio;
+    // Variavel para armazenamento da op√ß√£o escolhida pelo usu√°rio;
     int opcao = 0;
+    int conf_conexao = 0;
+    
     while (1) {
-    	// Chamada da funÁ„o exibirMenu(); / Exibindo o Menu de seleÁıes parar o usu·rio;
+    	// Chamada da fun√ß√£o exibirMenu(); / Exibindo o Menu de sele√ß√µes parar o usu√°rio;
     	exibirMenu();
-    	// Coleta da reposta do usu·rio;
+    	// Coleta da reposta do usu√°rio;
     	scanf("%i", &opcao);
-    	// Estrutura de verificaÁ„o de resposta para chamada de funÁ„o;
+    	// Estrutura de verifica√ß√£o de resposta para chamada de fun√ß√£o;
     	switch (opcao){
     		case 1:
 				configurarConexao(&tipo, modelo, conexao, &parametro);
+				conf_conexao=1;
 				break;
+				
 			case 2: 
-				abrirConexao();
+				if(conf_conexao == 1){
+					abrirConexao();
+					conf_conexao = 2;
+				}else{
+					printf("Conexao nao configurada\n");
+				}
 				break;
+				
 			case 3:
-				imprimirTexto();
+				if(conf_conexao == 2){
+					statusConexao();
+				}
+				if(conf_conexao == 2 && status_conexao == 1){
+						imprimirTexto();
+						printf("Texto impresso\n");
+					}else{
+						if(conf_conexao == 2 && status_conexao == 0){
+							conf_conexao = 1;
+							printf("A conexao foi interrompida, verifique a impressora e abra a conexao novamente !!! \n");
+						}else{
+							printf("Conexao nao foi aberta\n");
+						}
+					}
 				break;
+				
 			case 4:
-				imprimirQRCode();
+				if(conf_conexao == 2){
+					statusConexao();
+				}
+				if(conf_conexao == 2 && status_conexao == 1){
+						imprimirQRCode();
+						printf("QR Code impresso\n");
+					}else{
+						if(conf_conexao == 2 && status_conexao == 0){
+							conf_conexao = 1;
+							printf("A conexao foi interrompida, verifique a impressora e abra a conexao novamente !!! \n");
+						}else{
+							printf("Conexao nao foi aberta\n");
+						}
+					}
 				break;
+				
 			case 5:
-				imprimirCodigoBarras();
+				if(conf_conexao == 2){
+					statusConexao();
+				}
+				if(conf_conexao == 2 && status_conexao == 1){
+						imprimirCodigoBarras();
+						printf("Codigo de barras impresso\n");
+					}else{
+						if(conf_conexao == 2 && status_conexao == 0){
+							conf_conexao = 1;
+							printf("A conexao foi interrompida, verifique a impressora e abra a conexao novamente !!! \n");
+						}else{
+							printf("Conexao nao foi aberta\n");
+						}
+					}
 				break;
+				
 			case 6:
-				imprimirXMLSAT();
+				if(conf_conexao == 2){
+					statusConexao();
+				}
+				if(conf_conexao == 2 && status_conexao == 1){
+						imprimirXMLSAT();
+						printf("XMLSAT impresso\n");
+					}else{
+						if(conf_conexao == 2 && status_conexao == 0){
+							conf_conexao = 1;
+							printf("A conexao foi interrompida, verifique a impressora e abra a conexao novamente !!! \n");
+						}else{
+							printf("Conexao nao foi aberta\n");
+						}
+					}
 				break;
+				
 			case 7:
-				imprimirXMLCancelamentoSAT();
+				if(conf_conexao == 2){
+					statusConexao();
+				}
+				if(conf_conexao == 2 && status_conexao == 1){
+						imprimirXMLCancelamentoSAT();
+						printf("Cancelamento XMLSAT impresso\n");
+					}else{
+						if(conf_conexao == 2 && status_conexao == 0){
+							conf_conexao = 1;
+							printf("A conexao foi interrompida, verifique a impressora e abra a conexao novamente !!! \n");
+						}else{
+							printf("Conexao nao foi aberta\n");
+						}
+					}
 				break;
+				
 			case 8:
-				abrirGavetaElginOpc();
+				if(conf_conexao == 2){
+					statusConexao();
+				}
+				if(conf_conexao == 2 && status_conexao == 1){
+						abrirGavetaElginOpc();
+					}else{
+						if(conf_conexao == 2 && status_conexao == 0){
+							conf_conexao = 1;
+							printf("A conexao foi interrompida, verifique a impressora e abra a conexao novamente !!! \n");
+						}else{
+							printf("Conexao nao foi aberta\n");
+						}
+					}
 				break;
+				
 			case 9:
-				abrirGavetaOpc();
+				if(conf_conexao == 2){
+					statusConexao();
+				}
+				if(conf_conexao == 2 && status_conexao == 1){
+						abrirGavetaOpc();
+					}else{
+						if(conf_conexao == 2 && status_conexao == 0){
+							conf_conexao = 1;
+							printf("A conexao foi interrompida, verifique a impressora e abra a conexao novamente !!! \n");
+						}else{
+							printf("Conexao nao foi aberta\n");
+						}
+					}
 				break;
+				
 			case 10:
-				emitirSinalSonoro();
+				if(conf_conexao == 2){
+					statusConexao();
+				}
+				if(conf_conexao == 2 && status_conexao == 1){
+						emitirSinalSonoro();
+					}else{
+						if(conf_conexao == 2 && status_conexao == 0){
+							conf_conexao = 1;
+							printf("A conexao foi interrompida, verifique a impressora e abra a conexao novamente !!! \n");
+						}else{
+							printf("Conexao nao foi aberta\n");
+						}
+					}
 				break;
+				
 			case 0:
-				fecharConexao();
+				if(conf_conexao == 2){
+					statusConexao();
+				}
+				if(conf_conexao == 2 && status_conexao == 1){
+						fecharConexao();
+						printf("Conexao encerrada!!! Bye =/\n");
+						return 0;
+					}else{
+						printf("E necessario abrir conexao antes de encerra-la !!!\n");
+					}
 				break;
+				
 			default: 
                 printf("Opcao selecionada nao existente. Digite novamente =/ \n");
                 break;    
@@ -457,4 +614,3 @@ int main(void)
         
     }
 }
-
