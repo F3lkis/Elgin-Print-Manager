@@ -16,18 +16,18 @@ You must have Dev-C++ installed for the program to compile and run correctly.
 After extracting the files, open the folder and run the executable named "aplicativo".
 Once the program starts, the following user menu will be displayed:
 
-# *=== MENU ===*
-# *1 - Configurar Conexao  (Configure Connection)*
-# *2 - Abrir Conexao (Open Connection)*
-# *3 - Impressao Texto (Text Printing)*
-# *4 - Impressao QRCode (QR Code Printing)*
-# *5 - Impressao Cod Barras (Barcode Printing)*
-# *6 - Impressao XML SAT (SAT XML Printing)*
-# *7 - Impressao XML Canc SAT (SAT Cancellation XML Printing)*
-# *8 - Abrir Gaveta Elgin (Open Elgin Cash Drawer)*
-# *9 - Abrir Gaveta (Open Cash Drawer)*
-# *10 - Sinal Sonoro (Beep Signal)*
-# *0 - Fechar Conexao e Sair (Close Connection and Exit)*
+# === MENU ===
+# 1 - Configurar Conexao  (Configure Connection)
+# 2 - Abrir Conexao (Open Connection)
+# 3 - Impressao Texto (Text Printing)
+# 4 - Impressao QRCode (QR Code Printing)
+# 5 - Impressao Cod Barras (Barcode Printing)
+# 6 - Impressao XML SAT (SAT XML Printing)
+# 7 - Impressao XML Canc SAT (SAT Cancellation XML Printing)
+# 8 - Abrir Gaveta Elgin (Open Elgin Cash Drawer)
+# 9 - Abrir Gaveta (Open Cash Drawer)
+# 10 - Sinal Sonoro (Beep Signal)
+# 0 - Fechar Conexao e Sair (Close Connection and Exit)
  
 Before opening the printer connection, you must configure the connection settings.
 The program will ask for the necessary information, and once all fields are completed, the menu will appear again.
@@ -65,18 +65,18 @@ Você deve ter o Dev-C++ instalado para que o programa possa ser compilado e exe
 Após extrair os arquivos, abra a pasta e execute o arquivo chamado "aplicativo".
 Quando o programa iniciar, será exibido o seguinte menu:
 
- # *=== MENU ===*
- # *1 - Configurar Conexao*
- # *2 - Abrir Conexao*
- # *3 - Impressao Texto*
- # *4 - Impressao QRCode*
- # *5 - Impressao Cod Barras*
- # *6 - Impressao XML SAT*
- # *7 - Impressao XML Canc SAT*
- # *8 - Abrir Gaveta Elgin*
- # *9 - Abrir Gaveta*
- # *10 - Sinal Sonoro*
- # *0 - Fechar Conexao e Sair*
+ # *=== MENU ===
+ # 1 - Configurar Conexao
+ # 2 - Abrir Conexao
+ # 3 - Impressao Texto
+ # 4 - Impressao QRCode
+ # 5 - Impressao Cod Barras
+ # 6 - Impressao XML SAT
+ # 7 - Impressao XML Canc SAT
+ # 8 - Abrir Gaveta Elgin
+ # 9 - Abrir Gaveta
+ # 10 - Sinal Sonoro
+ # 0 - Fechar Conexao e Sair
 
 
 Antes de abrir a conexão com a impressora, é necessário configurar as opções de conexão.
